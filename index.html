@@ -154,8 +154,16 @@ function home(){
   document.getElementById("langs").innerHTML=[["en","English"],["hi","हिंदी"],["mr","मराठी"]].map(function(x){return'<button class="chip'+(S.L==x[0]?" on":"")+'" data-l="'+x[0]+'">'+x[1]+"</button>"}).join("");
   var h='<div class="card"><h2 style="margin:0 0 12px">'+L.pick+'</h2><div class="grid">';
   ["logic","math","riddle","mixed"].forEach(function(c){h+='<button class="cat" data-c="'+c+'">'+L.cats[c]+"<small>"+L.best+": "+(S.best[c]||0)+"</small></button>"});
-  app.innerHTML=h+"</div></div>";
+  h+='</div><button class="btn alt" id="supBtn" style="margin-top:14px">❤️ Support Mind Challenge</button></div>';
+  app.innerHTML=h;
+  document.getElementById("supBtn").onclick=sup;
   app.querySelectorAll(".cat").forEach(function(b){b.onclick=function(){beep(520,.08);start(b.dataset.c)}});
+}
+function sup(){
+  beep(520,.08);
+  app.innerHTML='<div class="card" style="text-align:center"><h2 style="margin:0 0 8px">❤️ Support Mind Challenge</h2><p style="color:var(--mut);font-size:.98rem;line-height:1.5;margin:0 0 14px">Mind Challenge is 100% free! You can support us by sharing this game with your friends and family so more people can enjoy it.</p><button class="btn" id="shGame">📤 Share Game</button><button class="btn alt" id="bkHome">⬅️ Back</button></div>';
+  document.getElementById("shGame").onclick=function(){var tx="Play Mind Challenge! Test your brain with fun riddles & math puzzles: "+location.href;if(navigator.share)navigator.share({text:tx});else if(navigator.clipboard){navigator.clipboard.writeText(tx);this.textContent="✅ Link Copied!"}};
+  document.getElementById("bkHome").onclick=home;
 }
 document.getElementById("sndBtn").onclick=function(){S.snd=!S.snd;this.textContent=S.snd?"🔊":"🔇";sv();if(S.snd)beep(600,.08)};
 document.getElementById("thmBtn").onclick=function(){S.thm=S.thm=="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",S.thm);sv();beep(500,.06)};
