@@ -144,7 +144,7 @@ function gRid(i){var r=R[i],l=LI[S.L],opts=r.o[l],order=sh([0,1,2,3]);return{h:"
 function gen(f,n){var q=[],seen={},g=0;while(q.length<n&&g++<500){var x=f();if(!seen[x.seq]){seen[x.seq]=1;q.push(x)}}return q}
 function rids(){var a=[];for(var i=0;i<R.length;i++)a.push(i);return sh(a).slice(0,15).map(gRid)}
 function build(cat){if(cat=="logic")return sh(lgs());if(cat=="math")return gen(gMath,15);if(cat=="riddle")return rids();return sh(lgs().concat(gen(gMath,15),rids())).slice(0,15)}
- function start(c){document.getElementById("ft").style.display="none";document.getElementById("langs").style.display="none";S.cat=c;S.qs=build(c);S.i=0;S.score=0;S.streak=0;S.ms=0;S.right=0;S.f=true;S.p=true;show()}
+function start(c){document.getElementById("ft").style.display="none";document.getElementById("langs").style.display="none";S.cat=c;S.qs=build(c);S.i=0;S.score=0;S.streak=0;S.ms=0;S.right=0;S.f=true;S.p=true;show()}
 document.getElementById("sndBtn").textContent=S.snd?"🔊":"🔇";
 document.getElementById("langs").innerHTML=[["en","English"],["hi","हिंदी"],["mr","मराठी"]].map(function(x){return'<button class="chip'+(S.L==x[0]?" on":"")+'" data-l="'+x[0]+'">'+x[1]+"</button>"}).join("");
 var h='<div class="card"><h2 style="margin:0 0 12px">'+L.pick+'</h2><div class="grid">';
