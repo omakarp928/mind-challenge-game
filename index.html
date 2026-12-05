@@ -155,4 +155,42 @@ document.getElementById("sndBtn").onclick=function(){S.snd=!S.snd;this.textConte
 document.getElementById("thmBtn").onclick=function(){S.thm=S.thm=="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",S.thm);sv();beep(500,.06)};
 document.getElementById("langs").onclick=function(e){var l=e.target.dataset&&e.target.dataset.l;if(l){S.L=l;sv();beep(520,.06);home()}};
 function start(c){S.cat=c;S.qs=build(c);S.i=0;S.score=0;S.streak=0;S.ms=0;S.right=0;S.f=true;S.p=true;show()}
-function show(){var L=T[S.L],q=S.qs[S.i],abcd=["A","B","C","D"];S.lock=false;S.dl=Date.now()+20000;S.max=20000;
+function show(){
+  var L=T[S.L],q=S.qs[S.i],abcd=["A","B","C","D"];
+  S.lock=false;S.dl=Date.now()+20000;S.max=20000;
+  var el=document.createElement("div");el.className="card";
+  var h='<div class="top"><span>'+L.q+" "+(S.i+1)+"/"+S.qs.length+"</span><span>⭐ "+S.score+" · 🔥 "+S.streak+'</span></div>';
+  h+='<div class="bar"><i id="bar"></i></div>';
+  if(q.h)h+='<div class="top">'+q.h+"</div>";
+  h+='<div class="q'+(q.seq?" seq":"")+'">'+(q.seq||q.txt)+"</div>";
+  q.o.forEach(function(o,i){h+='<button class="opt" data-i="'+i+'"><b>'+abcd[i]+'</b><span>'+o+"</span></button>"});
+  h+='<div class="life"><button class="chip" id="f"'+(S.f?"":" disabled")+">"+L.f+'</button><button class="chip" id="p"'+(S.p?"":" disabled")+">"+L.t+'</button></div><div id="fb"></div>';
+  el.innerHTML=h;app.innerHTML="";app.appendChild(el);
+  app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}});
+  document.getElementById("f").onclick=fifty;document.getElementById("p").onclick=plus;
+  clearInterval(S.tm);S.tm=setInterval(tick,200);tick();
+}
+function tick(){var left=S.dl-Date.now(),bar=document.getElementById("bar");if(!bar)return;bar.style.width=Math.max(0,left/S.max*100)+"%";bar.className=left<6000?"low":"";if(left<=0&&!S.lock)pick(-1)}
+function fifty(){if(!S.f||S.lock)return;S.f=false;beep(440,.1);var q=S.qs[S.i],bs=app.querySelectorAll(".opt"),w=[];bs.forEach(function(b,i){if(i!=q.a)w.push(b)});sh(w).slice(0,2).forEach(function(b){b.classList.add("gone")});document.getElementById("f").disabled=true}
+function plus(){if(!S.p||S.lock)return;S.p=false;beep(660,.1);S.dl+=10000;S.max+=10000;document.getElementById("p").disabled=true}
+function pick(i){
+  if(S.lock)return;S.lock=true;clearInterval(S.tm);
+  var L=T[S.L],q=S.qs[S.i],bs=app.querySelectorAll(".opt"),msg;
+  bs.forEach(function(b,k){b.disabled=true;if(k==q.a)b.classList.add("ok");else if(k==i)b.classList.add("bad")});
+  if(i==q.a){beep(740,.15);var left=Math.max(0,S.dl-Date.now()),pts=10+Math.ceil(left/2000);S.streak++;if(S.streak>S.ms)S.ms=S.streak;S.score+=pts;S.right++;msg=L.ok+"+"+pts}
+  else{beep(220,.25,"sawtooth");S.streak=0;msg=(i<0?L.tu:L.no)}
+  var last=S.i==S.qs.length-1;
+  document.getElementById("fb").innerHTML='<div class="fb">'+msg+" · "+q.e+'</div><button class="btn" id="nx">'+(last?L.finish:L.next)+"</button>";
+  document.getElementById("nx").onclick=function(){beep(520,.06);if(last)end();else{S.i++;show()}};
+}
+function end(){
+  beep(523,.12);var L=T[S.L],n=S.qs.length,pc=S.right/n,rk=pc<.4?0:pc<.7?1:pc<.9?2:3,nb=false;
+  if(S.score>(S.best[S.cat]||0)){S.best[S.cat]=S.score;nb=true;sv()}
+  app.innerHTML='<div class="card"><h2 style="text-align:center;margin:0">'+L.res+'</h2><div class="big">'+["😅","🙂","😎","🏆"][rk]+'</div><p style="text-align:center">'+L.ranks[rk]+'</p><div class="stats"><div><b>'+S.score+"</b><span>"+L.score+'</span></div><div><b>'+S.right+"/"+n+"</b><span>"+L.right+'</span></div><div><b>'+S.ms+"</b><span>"+L.bs+'</span></div></div><p class="best">'+(nb?"🎉 New ":"")+L.best+": "+S.best[S.cat]+'</p><button class="btn" id="a">'+L.again+'</button><button class="btn alt" id="s">'+L.share+'</button><button class="btn alt" id="h">'+L.home+"</button></div>";
+  document.getElementById("a").onclick=function(){start(S.cat)};document.getElementById("h").onclick=home;
+  document.getElementById("s").onclick=function(){var tx=L.stext.replace("{s}",S.score)+location.href;if(navigator.share)navigator.share({text:tx});else if(navigator.clipboard){navigator.clipboard.writeText(tx);document.getElementById("s").textContent=L.copied}};
+}
+ld();home();
+</script>
+</body>
+</html>
