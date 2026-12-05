@@ -135,3 +135,89 @@ function gMath(){var L=T[S.L],t=rnd(4),a,b,ans,txt;
 if(t==0){a=10+rnd(90);b=10+rnd(90);ans=a+b;txt=a+" + "+b}
 else if(t==1){a=30+rnd(70);b=5+rnd(a-10);ans=a-b;txt=a+" − "+b}
 else if(t==2){a=2+rnd(13);b=2+rnd(11);ans=a*b;txt=a+" × "+b}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="2Em8QDyMOqmk0qV3NsiOdwFUx-PGcnfR0KAZF3HosY4">
+<title>Mind Challenge</title>
+<style>
+:root{--bg:#f4f1ff;--card:#fff;--tx:#1d1b3a;--mut:#6b6890;--pri:#6c4cf5;--pri2:#9b6bff;--ok:#12a150;--bad:#e5484d;--line:#e2ddff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#13112b;--card:#1e1b40;--tx:#f0eeff;--mut:#a29fc9;--line:#34306a;--pri:#8a6dff}}
+:root[data-theme="dark"]{--bg:#13112b;--card:#1e1b40;--tx:#f0eeff;--mut:#a29fc9;--line:#34306a;--pri:#8a6dff}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;min-height:100vh;transition:background .3s,color .3s}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+header{position:relative;text-align:center;padding:8px 0 4px}
+.icon-btn{position:absolute;top:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
+#sndBtn{left:0}#thmBtn{right:0}
+h1{margin:0;font-size:1.9rem;background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--mut);margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 6px 24px rgba(108,76,245,.08);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.langs{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:99px;font-size:.95rem;cursor:pointer;transition:transform .1s}
+.chip:active{transform:scale(.95)}.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{border:1px solid var(--line);background:var(--bg);color:var(--tx);border-radius:14px;padding:16px 8px;font-size:1.05rem;cursor:pointer;text-align:center;transition:transform .12s,border-color .2s}
+.cat:hover{border-color:var(--pri)}.cat:active{transform:scale(.96)}.cat small{display:block;color:var(--mut);margin-top:4px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:1.05rem;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--pri),var(--pri2));cursor:pointer;margin-top:12px;transition:transform .1s}
+.btn:active{transform:scale(.98)}.btn.alt{background:var(--bg);color:var(--tx);border:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:.92rem;font-weight:600}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:100%;background:var(--pri);transition:width .25s linear}
+.bar i.low{background:var(--bad)}
+.q{font-size:1.25rem;font-weight:600;margin:14px 0;line-height:1.45}
+.seq{font-size:1.65rem;letter-spacing:2px;text-align:center}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--tx);font-size:1.05rem;cursor:pointer;transition:transform .1s,border-color .15s}
+.opt:active{transform:scale(.98)}.opt b{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:.85rem;color:var(--pri);flex-shrink:0}
+.opt.ok{border-color:var(--ok);background:rgba(18,161,80,.15);transform:scale(1.01)}.opt.ok b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:rgba(229,72,77,.15);animation:shake .3s}.opt.bad b{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.gone{visibility:hidden}
+.life{display:flex;gap:8px;margin-top:12px}.life .chip{flex:1}.life .chip:disabled{opacity:.4}
+.fb{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bg);color:var(--tx);font-size:.95rem;border-left:4px solid var(--pri)}
+.big{font-size:3rem;text-align:center;margin:6px 0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:1.4rem}.stats span{color:var(--mut);font-size:.82rem}
+.best{text-align:center;color:var(--mut);margin-top:12px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:22px 0 10px}footer a{color:var(--pri);text-decoration:none;margin:0 5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <button class="icon-btn" id="sndBtn" title="Sound">🔊</button>
+  <h1>🧠 Mind Challenge</h1>
+  <button class="icon-btn" id="thmBtn" title="Theme">🌓</button>
+  <p class="tag" id="tag"></p>
+</header>
+<div class="langs" id="langs"></div>
+<main id="app"></main>
+<footer>
+<div>
+  <a href="/mind-challenge-game/blog/">Blog</a>
+  <a href="/mind-challenge-game/about.html">About</a>
+  <a href="/mind-challenge-game/contact.html">Contact</a>
+  <a href="/mind-challenge-game/privacy.html">Privacy</a>
+  <a href="/mind-challenge-game/terms.html">Terms</a>
+  <a href="/mind-challenge-game/disclaimer.html">Disclaimer</a>
+</div>
+</footer>
+</div>
+<script>
+var T={
+en:{tag:"Think • Answer • Win",pick:"Choose your quiz",cats:{logic:"🧩 Logic",math:"➗ Math",riddle:"💡 Riddles",mixed:"⚡ Mixed Quiz"},best:"Best score",score:"Score",streak:"Streak",q:"Question",next:"Next ➡️",finish:"See result 🏁",res:"Your result",again:"Play again",home:"Home",share:"Share score",copied:"Copied!",find:"Find the next number:",ok:"Correct! ",no:"Not quite. ",tu:"Time’s up! ",f:"50-50",t:"+10s",right:"Correct",bs:"Best streak",ranks:["Keep practising 💪","Good job 👍","Sharp mind! 🔥","Genius level! 🏆"],ex:"Pattern: ",ans:"Answer: ",stext:"I scored {s} in Mind Challenge! Can you beat me? "},
+hi:{tag:"सोचो • जवाब दो • जीतो",pick:"अपना Quiz चुनें",cats:{logic:"🧩 लॉजिक",math:"➗ गणित",riddle:"💡 पहेलियाँ",mixed:"⚡ मिक्स्ड क्विज"},best:"बेस्ट स्कोर",score:"स्कोर",streak:"स्ट्रीक",q:"सवाल",next:"अगला ➡️",finish:"रिजल्ट देखें 🏁",res:"आपका रिजल्ट",again:"फिर खेलें",home:"होम",share:"स्कोर शेयर करें",copied:"कॉपी हो गया!",find:"अगली संख्या खोजें:",ok:"सही! ",no:"गलत। ",tu:"समय खत्म! ",f:"50-50",t:"+10 सेकंड",right:"सही",bs:"बेस्ट स्ट्रीक",ranks:["और अभ्यास करें 💪","बढ़िया 👍","तेज़ दिमाग! 🔥","जीनियस! 🏆"],ex:"पैटर्न: ",ans:"जवाब: ",stext:"मैंने Mind Challenge में {s} स्कोर किया! क्या आप हरा सकते हैं? "},
+mr:{tag:"विचार करा • उत्तर द्या • जिंका",pick:"तुमची क्विझ निवडा",cats:{logic:"🧩 लॉजिक",math:"➗ गणित",riddle:"💡 कोडी",mixed:"⚡ मिश्र क्विझ"},best:"सर्वोत्तम गुण",score:"गुण",streak:"स्ट्रीक",q:"प्रश्न",next:"पुढे ➡️",finish:"निकाल पाहा 🏁",res:"तुमचा निकाल",again:"पुन्हा खेळा",home:"होम",share:"गुण शेअर करा",copied:"कॉपी झाले!",find:"पुढची संख्या शोधा:",ok:"बरोबर! ",no:"चुकीचे. ",tu:"वेळ संपली! ",f:"50-50",t:"+10 सेकंद",right:"बरोबर",bs:"सर्वोत्तम स्ट्रीक",ranks:["अजून सराव करा 💪","छान 👍","तल्लख बुद्धी! 🔥","जीनियस! 🏆"],ex:"पॅटर्न: ",ans:"उत्तर: ",stext:"मी Mind Challenge मध्ये {s} गुण मिळवले! तुम्ही हरवू शकता का? "}};
+var R=[
+{q:["What has keys but can’t open locks?","किसके पास चाबियाँ हैं पर ताला नहीं खुलता?","कोणाकडे चाव्या आहेत पण कुलूप उघडत नाही?"],o:[["Piano","Door","Map","Clock"],["पियानो","दरवाज़ा","नक्शा","घड़ी"],["पियानो","दरवाजा","नकाशा","घड्याळ"]]},
+{q:["The more you take, the more you leave behind. What am I?","जितना ज़्यादा लो, उतना पीछे छूटता है। मैं क्या हूँ?","जितके जास्त घ्याल, तितके मागे राहते. मी काय आहे?"],o:[["Footsteps","Money","Time","Photos"],["कदमों के निशान","पैसे","समय","फ़ोटो"],["पावलांचे ठसे","पैसे","वेळ","फोटो"]]},
+{q:["What gets wetter the more it dries?","सूखते-सूखते और गीला क्या होता है?","कोरडे करता करता अधिक ओले काय होते?"],o:[["Towel","Sponge","Rain","Soap"],["तौलिया","स्पंज","बारिश","साबुन"],["टॉवेल","स्पंज","पाऊस","साबण"]]},
+{q:["I have cities but no houses, mountains but no land. What am I?","मेरे पास शहर हैं पर घर नहीं, पहाड़ हैं पर ज़मीन नहीं। मैं क्या हूँ?","माझ्याकडे शहरे आहेत पण घरे नाहीत, डोंगर आहेत पण जमीन नाही. मी काय आहे?"],o:[["Map","Book","Dream","Clock"],["नक्शा","किताब","सपना","घड़ी"],["नकाशा","पुस्तक","स्वप्न","घड्याळ"]]},
+{q:["What can you break without touching it?","बिना छुए क्या तोड़ा जा सकता है?","स्पर्श न करता काय तोडता येते?"],o:[["Promise","Glass","Egg","Mirror"],["वादा","काँच","अंडा","आईना"],["वचन","काच","अंडे","आरसा"]]},
+{q:["What has hands but can’t clap?","हाथ हैं पर ताली नहीं बजा सकती?","हात आहेत पण टाळी वाजवता येत नाही?"],o:[["Clock","Monkey","Statue","Robot"],["घड़ी","बंदर","मूर्ति","रोबोट"],["घड्याळ","माकड","मूर्ती","रोबोट"]]},
+{q:["What has a neck but no head?","गर्दन है पर सिर नहीं?","मान आहे पण डोके नाही?"],o:[["Bottle","Table","Chair","Coin"],["बोतल","मेज़","कुर्सी","सिक्का"],["बाटली","टेबल","खुर्ची","नाणे"]]},
+{q:["What goes up but never comes down?","ऊपर जाती है पर कभी नीचे नहीं आती?","वर जाते पण कधी खाली येत नाही?"],o:[["Age","Ball","Bird","Rocket"],["उम्र","गेंद","चिड़िया","रॉकेट"],["वय","चेंडू","पक्षी","रॉकेट"]]},
+{q:["What has one eye but can’t see?","एक आँख है पर देख नहीं सकती?","एक डोळा आहे पण दिसत नाही?"],o:[["Needle","Stone","Owl","Window"],["सुई","पत्थर","उल्लू","खिड़की"],["सुई","दगड","घुबड","खिड़की"]]},
+{q:["What can travel around the world while staying in a corner?","कोने में रहकर दुनिया घूमने वाली चीज़ क्या है?","कोपऱ्यात राहून जग फिरणारी गोष्ट कोणती?"],o:[["Postage stamp","Wind","Shadow","Bird"],["डाक टिकट","हवा","परछाईं","पक्षी"],["पोस्टाचे तिकीट","वारा","सावली","पक्षी"]]},
