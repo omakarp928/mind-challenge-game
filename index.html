@@ -202,7 +202,7 @@ function pauseGame(){
   document.getElementById("mMn").onclick=function(){beep(520,.08);ov.remove();home()};
 }
   
-function tick(){var left=S.dl-Date.now(),bar=document.getElementById("bar");if(!bar)return;bar.style.width=Math.max(0,left/S.max*100)+"%";bar.className=left<6000?"low":"";if(left<=0&&!S.lock)pick(-1)}
+function tick(){if(S.pause)return;var left=S.dl-Date.now(),bar=document.getElementById("bar");if(!bar)return;bar.style.width=Math.max(0,left/S.max*100)+"%";bar.className=left<6000?"low":"";if(left<=0&&!S.lock)pick(-1)}
 function fifty(){if(!S.f||S.lock)return;S.f=false;beep(440,.1);var q=S.qs[S.i],bs=app.querySelectorAll(".opt"),w=[];bs.forEach(function(b,i){if(i!=q.a)w.push(b)});sh(w).slice(0,2).forEach(function(b){b.classList.add("gone")});document.getElementById("f").disabled=true}
 function plus(){if(!S.p||S.lock)return;S.p=false;beep(660,.1);S.dl+=10000;S.max+=10000;document.getElementById("p").disabled=true}
 function pick(i){
