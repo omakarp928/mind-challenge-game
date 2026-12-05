@@ -176,9 +176,9 @@ function start(c){
   
 function show(){
   var L=T[S.L],q=S.qs[S.i],abcd=["A","B","C","D"];
-  S.lock=false;S.dl=Date.now()+20000;S.max=20000;
+  S.lock=false;S.pause=false;S.rem=20000;S.dl=Date.now()+20000;S.max=20000;
   var el=document.createElement("div");el.className="card";
-  var h='<div class="top"><span>'+L.q+" "+(S.i+1)+"/"+S.qs.length+"</span><span>⭐ "+S.score+" · 🔥 "+S.streak+'</span></div>';
+  var h='<div class="top"><span>'+L.q+" "+(S.i+1)+"/"+S.qs.length+'</span><span>⭐ '+S.score+" · 🔥 "+S.streak+' <button class="chip" id="pzBtn" style="padding:2px 8px;margin-left:4px">⏸️</button></span></div>';
   h+='<div class="bar"><i id="bar"></i></div>';
   if(q.h)h+='<div class="top">'+q.h+"</div>";
   h+='<div class="q'+(q.seq?" seq":"")+'">'+(q.seq||q.txt)+"</div>";
@@ -187,8 +187,21 @@ function show(){
   el.innerHTML=h;app.innerHTML="";app.appendChild(el);
   app.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}});
   document.getElementById("f").onclick=fifty;document.getElementById("p").onclick=plus;
+  document.getElementById("pzBtn").onclick=pauseGame;
   clearInterval(S.tm);S.tm=setInterval(tick,200);tick();
 }
+function pauseGame(){
+  if(S.lock||S.pause)return;
+  S.pause=true;S.rem=Math.max(0,S.dl-Date.now());clearInterval(S.tm);beep(440,.08);
+  var ov=document.createElement("div");ov.id="pzBox";
+  ov.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:99";
+  ov.innerHTML='<div class="card" style="width:100%;max-width:340px;text-align:center;margin:0"><h2 style="margin:0 0 12px">⏸️ Game Paused</h2><button class="btn" id="cOn">▶️ Carry On</button><button class="btn alt" id="stAg">🔄 Start Again</button><button class="btn alt" id="mMn">🏠 Main Menu</button></div>';
+  document.body.appendChild(ov);
+  document.getElementById("cOn").onclick=function(){beep(520,.08);ov.remove();S.pause=false;S.dl=Date.now()+S.rem;S.tm=setInterval(tick,200)};
+  document.getElementById("stAg").onclick=function(){beep(520,.08);ov.remove();start(S.cat)};
+  document.getElementById("mMn").onclick=function(){beep(520,.08);ov.remove();home()};
+}
+  
 function tick(){var left=S.dl-Date.now(),bar=document.getElementById("bar");if(!bar)return;bar.style.width=Math.max(0,left/S.max*100)+"%";bar.className=left<6000?"low":"";if(left<=0&&!S.lock)pick(-1)}
 function fifty(){if(!S.f||S.lock)return;S.f=false;beep(440,.1);var q=S.qs[S.i],bs=app.querySelectorAll(".opt"),w=[];bs.forEach(function(b,i){if(i!=q.a)w.push(b)});sh(w).slice(0,2).forEach(function(b){b.classList.add("gone")});document.getElementById("f").disabled=true}
 function plus(){if(!S.p||S.lock)return;S.p=false;beep(660,.1);S.dl+=10000;S.max+=10000;document.getElementById("p").disabled=true}
