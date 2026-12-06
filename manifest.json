@@ -1,3 +1,4 @@
+
 {
   "name": "Mind Challenge",
   "short_name": "MindChallenge",
@@ -8,10 +9,10 @@
   "theme_color": "#6c4cf5",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "https://github.io",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
