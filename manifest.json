@@ -1,0 +1,17 @@
+{
+  "name": "Mind Challenge",
+  "short_name": "MindChallenge",
+  "description": "Play fun logic, math, and riddle quizzes in English, Hindi, and Marathi.",
+  "start_url": "/mind-challenge-game/",
+  "display": "standalone",
+  "background_color": "#13112b",
+  "theme_color": "#6c4cf5",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
