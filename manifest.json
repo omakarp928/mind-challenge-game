@@ -9,7 +9,7 @@
   "theme_color": "#6c4cf5",
   "icons": [
     {
-      "src": "https://github.io",
+      "src": "icon.png.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
